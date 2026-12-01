@@ -73,8 +73,8 @@ def train(model, criterion, optimizer, x_train, y_train,
 
             # TODO 3 (Backward): criterion.backward()로 출력층 gradient를 만든 뒤
             #                    model.backward()에 넘기세요. 이 호출로 model.grads가 채워집니다.
-            dout = criterion.backward()
-            model.backward(dout)
+            gradient = criterion.backward()
+            model.backward(gradient)
 
             # TODO 4 (Update): optimizer로 model.params를 model.grads만큼 갱신하세요.
             optimizer.update(model.params, model.grads)
